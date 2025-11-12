@@ -3,3 +3,7 @@
 @plugin "daisyui" {
     themes: synthwave;
 }
+
+a.active{
+    color: red;
+}

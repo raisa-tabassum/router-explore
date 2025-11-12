@@ -1,11 +1,11 @@
 import React, { useContext } from "react";
-import { Link } from "react-router";
+import { NavLink } from "react-router";
 import ThemeToggle from "./ThemeToggle";
 import { ShoppingCart } from "lucide-react";
 import { CartContext } from "../Providers/CartContext";
 
 const Navbar = () => {
-  const {cart, setCart} = useContext(CartContext);
+  const { cart, setCart } = useContext(CartContext);
   // console.log(contextValue);
   return (
     <div className="navbar bg-base-100 shadow-sm">
@@ -33,41 +33,51 @@ const Navbar = () => {
             className="menu menu-sm dropdown-content bg-base-100 rounded-box z-1 mt-3 w-52 p-2 shadow"
           >
             <li>
-              <Link to="/">Home</Link>
+              <NavLink to="/">Home</NavLink>
             </li>
             <li>
-              <Link to="/contact">Contact</Link>
+              <NavLink to="/contact">Contact</NavLink>
             </li>
             <li>
-              <Link to="/about">About</Link>
+              <NavLink to="/about">About</NavLink>
             </li>
           </ul>
         </div>
         <a className="btn btn-ghost text-xl">daisyUI</a>
-      </div>
-      <div className="navbar-center hidden lg:flex">
-        <ul className="menu menu-horizontal px-1">
-          <li>
-            <Link to="/">Home</Link>
-          </li>
-          <li>
-            <Link to="/contact">Contact</Link>
-          </li>
-          <li>
-            <Link to="/about">About</Link>
-          </li>
-          <li>
-            <Link to="/cart" className="relative">
-              <div>
-                <ShoppingCart />
-                <p className="absolute -top-1 -right-1">{cart.length}</p>
-              </div>
-            </Link>
-          </li>
-        </ul>
-      </div>
-      <div className="navbar-end">
-        <ThemeToggle></ThemeToggle>
+        <div className="navbar-center hidden lg:flex">
+          <ul className="menu menu-horizontal px-1">
+            <li>
+              <NavLink to="/">Home</NavLink>
+            </li>
+            <li>
+              <NavLink
+                className={({ isActive }) => (isActive ? "bg-red-500" : "")}
+                to="/contact"
+              >
+                Contact
+              </NavLink>
+            </li>
+            <li>
+              <NavLink
+                className={({ isActive }) => (isActive ? "bg-red-500" : "")}
+                to="/about"
+              >
+                About
+              </NavLink>
+            </li>
+            <li>
+              <NavLink to="/cart" className="relative">
+                <div>
+                  <ShoppingCart />
+                  <p className="absolute -top-1 -right-1">{cart.length}</p>
+                </div>
+              </NavLink>
+            </li>
+          </ul>
+        </div>
+        <div className="navbar-end">
+          <ThemeToggle></ThemeToggle>
+        </div>
       </div>
     </div>
   );
